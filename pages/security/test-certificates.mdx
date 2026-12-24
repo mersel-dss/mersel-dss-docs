@@ -10,31 +10,37 @@ Hızlı başlatma ve test için hazır PFX sertifikaları.
 
 ## 📦 Mevcut Test Sertifikaları
 
-| Sertifika | Parola | Konum |
-|-----------|--------|-------|
-| `testkurum01@test.com.tr_614573.pfx` | `614573` | `resources/test-certs/` |
-| `testkurum02@sm.gov.tr_059025.pfx` | `059025` | `resources/test-certs/` |
-| `testkurum3@test.com.tr_181193.pfx` | `181193` | `resources/test-certs/` |
+| Kurum | Numara | Sertifika | Parola | Son geçerlilik |
+|-------|--------|-----------|--------|----------------|
+| Test Kurum 17 (varsayılan) | `12345678917` | `testkurum17_ec384@test.gov.tr_328829.pfx` | `328829` | 20 Mayıs 2028 |
+| Test Kurum 2 | `1234567802` | `testkurum02_ec384@test.com.tr_825095.pfx` | `825095` | 14 Mayıs 2028 |
+| Test Kurum 3 | `1234567803` | `testkurum03_ec384@test.com.tr_540425.pfx` | `540425` | 14 Mayıs 2028 |
 
-💡 **İpucu:** Dosya isminde `_` karakterinden sonraki kısım paroladır.
+Dosyalar `resources/test-certs/` klasöründedir. Üçü de EC-P384 anahtarlıdır ve alias'ları `1`'dir.
+
+💡 **İpucu:** Dosya isminde son `_` karakterinden sonraki kısım paroladır.
 
 ## 🚀 Hızlı Başlatma
 
 ### Unix/Linux/macOS
 ```bash
-./scripts/unix/quick-start-with-test-certs.sh
+./scripts/dev-run.sh                  # Test Kurum 17 (varsayılan)
+./scripts/dev-run.sh kurum02-ec384    # Test Kurum 2
+./scripts/dev-run.sh kurum03-ec384    # Test Kurum 3
 ```
 
 ### Windows
 ```powershell
-.\scripts\windows\quick-start-with-test-certs.ps1
+scripts\dev-run.bat                  # Test Kurum 17 (varsayılan)
+scripts\dev-run.bat kurum02-ec384    # Test Kurum 2
+scripts\dev-run.bat kurum03-ec384    # Test Kurum 3
 ```
 
 ## 🧪 Manuel Test
 
 ```bash
-export PFX_PATH=./resources/test-certs/testkurum01@test.com.tr_614573.pfx
-export CERTIFICATE_PIN=614573
+export PFX_PATH=./resources/test-certs/testkurum17_ec384@test.gov.tr_328829.pfx
+export CERTIFICATE_PIN=328829
 export CERTIFICATE_ALIAS=1
 export IS_TUBITAK_TSP=false
 
@@ -44,15 +50,15 @@ mvn spring-boot:run
 ## 🔍 Sertifika Bilgilerini Görme
 
 ```bash
-keytool -list -v -keystore resources/test-certs/testkurum01@test.com.tr_614573.pfx \
-  -storetype PKCS12 -storepass 614573
+keytool -list -v -keystore resources/test-certs/testkurum17_ec384@test.gov.tr_328829.pfx \
+  -storetype PKCS12 -storepass 328829
 ```
 
 ## ⚠️ Önemli Notlar
 
 1. **Sadece Test Amaçlı** - Production'da kullanmayın
 2. **Güvenlik** - Parolalar dosya isimlerinde görünür
-3. **Self-Signed** - Güvenilir CA tarafından imzalanmamış
+3. **Kamu SM test sertifikası** - Mali mühür alt kökü imzalar, gerçek bir kuruma ait değildir
 4. **Timestamp** - TÜBİTAK timestamp kullanmanız önerilmez
 
 ## 📚 İlgili Dökümanlar
